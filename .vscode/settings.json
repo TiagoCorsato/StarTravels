@@ -1,0 +1,10 @@
+{
+    "java.project.sourcePaths": ["."],
+    "java.project.outputPath": "bin",
+    "java.project.referencedLibraries": [
+        "lib/**/*.jar"
+    ],
+    // Caminho do JDK: descomente a linha abaixo e troque pelo caminho do JDK da sua máquina, se precisar.
+    // "java.jdt.ls.java.home": "C:\\Program Files\\Zulu\\zulu-25",
+    "jdk.telemetry.enabled": false
+}

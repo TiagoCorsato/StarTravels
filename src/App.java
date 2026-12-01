@@ -258,8 +258,8 @@ public class App {
     }
 
     // Imagina todas as combinações possíveis de voos a partir de uma origem, destino e data, respeitando as regras de elegibilidade.
-    private List<Voo> combinacoes(ECidade origem, ECidade destino, LocalDate data) {
-        List<Voo> resultado = new ArrayList<Voo>();
+    private List<Bilhete> combinacoes(ECidade origem, ECidade destino, LocalDate data) {
+        List<Bilhete> resultado = new ArrayList<Bilhete>();
         for (Voo primeiro : listaDeVoos) {
             if (primeiro.getRota().getCidadeOirgem() == origem && primeiro.getData().equals(data)) {
                 List<Voo> trecho = new ArrayList<Voo>();

@@ -8,6 +8,7 @@ public class Rota {
     private final String codigo;
     private final ECidade cidadeOirgem;
     private final ECidade cidadeDestino;
+    private final List<ECidade> cidadesIntermediarias = new ArrayList<>();
 
     public Rota(String codigo, ECidade origem, ECidade destino) {
         this.codigo = codigo;

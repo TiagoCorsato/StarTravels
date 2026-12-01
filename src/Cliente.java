@@ -34,7 +34,7 @@ public class Cliente {
     public double calcularTotalGasto() {
         double total = 0;
         for (Bilhete b : bilhetes) {
-            total += b.calcularPrecoVenda();
+            total += b.calcularPrecoVenda(App.COMISSAO);
         }
         return total;
     }
