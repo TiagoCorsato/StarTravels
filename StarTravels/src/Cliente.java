@@ -1,3 +1,5 @@
+package xavi;
+
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -8,26 +10,25 @@ public class Cliente {
     private final String sobrenome;
     private final String numeroRegistro;
     private final List<Bilhete> bilhetes = new ArrayList<>();
+    private static int nextRegistro = 1;
 
-    public Cliente(String nome, String sobrenome, String numeroRegistro) {
+    public Cliente(String nome, String sobrenome) {
         this.nome = nome;
         this.sobrenome = sobrenome;
-        this.numeroRegistro = numeroRegistro;
+        this.numeroRegistro = String.valueOf(nextRegistro);
+        nextRegistro++;
     }
 
     /** Monta um bilhete com a sequência de voos e o atribui ao cliente. */
-    public Bilhete comprarBilhete(List<Voo> voos) {
-        Bilhete bilhete = new Bilhete();
-        for (Voo v : voos) {
-            if (!bilhete.adicionarVoo(v)) {
-                throw new IllegalArgumentException("Sequência de voos inválida para o bilhete");
-            }
+    public void comprarBilhete(Bilhete bilhete) {
+        if (bilhete == null) {
+            throw new IllegalArgumentException("Bilhete nulo");
         }
-        if (!bilhete.verificarElegibilidade()) {
+        if (bilhete.getVoos().isEmpty()) {
             throw new IllegalArgumentException("Bilhete sem voos");
         }
         bilhetes.add(bilhete);
-        return bilhete;
+        return;
     }
 
     public double calcularTotalGasto() {
@@ -53,4 +54,5 @@ public class Cliente {
     public String getNumeroRegistro() {
         return numeroRegistro;
     }
+
 }

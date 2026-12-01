@@ -1,3 +1,5 @@
+package xavi;
+
 import java.time.LocalDate;
 
 public class Voo {
@@ -37,6 +39,13 @@ public class Voo {
             return false;
         }
         passageiros++;
+        return true;
+    }
+
+    public boolean podeReservarAssento() {
+        if (passageiros >= CAPACIDADE_MAX) {
+            return false;
+        }
         return true;
     }
 

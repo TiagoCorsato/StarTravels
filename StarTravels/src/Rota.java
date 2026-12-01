@@ -1,13 +1,18 @@
+package xavi;
+
+import java.util.ArrayList;
+import java.util.List;
+
 public class Rota {
 
     private final String codigo;
-    private final ECidade origem;
-    private final ECidade destino;
+    private final ECidade cidadeOirgem;
+    private final ECidade cidadeDestino;
 
     public Rota(String codigo, ECidade origem, ECidade destino) {
         this.codigo = codigo;
-        this.origem = origem;
-        this.destino = destino;
+        this.cidadeOirgem = origem;
+        this.cidadeDestino = destino;
         if (!validar()) {
             throw new IllegalArgumentException("Rota inválida: " + codigo);
         }
@@ -17,20 +22,24 @@ public class Rota {
     public boolean validar() {
         return codigo != null
                 && codigo.matches("\\d{4}")
-                && origem != null
-                && destino != null
-                && origem != destino;
+                && cidadeOirgem != null
+                && cidadeDestino != null
+                && cidadeOirgem != cidadeDestino;
     }
 
     public String getCodigo() {
         return codigo;
     }
 
-    public ECidade getOrigem() {
-        return origem;
+    public ECidade getCidadeOirgem() {
+        return cidadeOirgem;
     }
 
-    public ECidade getDestino() {
-        return destino;
+    public ECidade getCidadeDestino() {
+        return cidadeDestino;
+    }
+
+    public List<ECidade> getCidadesIntermediarias() {
+        return cidadesIntermediarias;
     }
 }
