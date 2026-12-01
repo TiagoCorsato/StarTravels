@@ -1,4 +1,4 @@
-package xavi;
+package src;
 
 public enum ECidade {
     BELO_HORIZONTE(10),
